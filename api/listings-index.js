@@ -76,9 +76,9 @@ function page(cards) {
       '<section class="lx-cta">' +
         '<div>' +
           '<p class="lx-cta__title">Don\'t see the right fit?</p>' +
-          '<p>Cédric can set you up with new listings the moment they hit the market, including ones from other brokerages.</p>' +
+          '<p>Search every home for sale across southeast New Brunswick, or have Cédric send you new listings the moment they hit the market.</p>' +
         '</div>' +
-        '<a class="btn btn--gold" href="/#contact">Let\'s talk</a>' +
+        '<div class="lx-cta__actions"><a class="btn btn--gold" href="/search">Search all homes</a><a class="btn lx-cta__ghost" href="/#contact">Let\'s talk</a></div>' +
       '</section>' +
       '<p class="listings__ddf">Listings <a href="https://www.realtor.ca/" target="_blank" rel="noopener">powered by REALTOR.ca</a>. ' +
         'MLS® and REALTOR® are trademarks of CREA.<a class="listings__ddf-star" href="#ddf-notice" aria-label="Full REALTOR.ca notice">*</a></p>' +

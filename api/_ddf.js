@@ -75,6 +75,29 @@ async function officeNames(props, token) {
   return names;
 }
 
+// Every brokerage name for a set of office keys, a few requests at a time
+// (used by the search index, which can span 100+ brokerages).
+async function officeNamesAll(keys, token) {
+  keys = Array.from(new Set(keys.filter(Boolean)));
+  var names = {};
+  for (var i = 0; i < keys.length; i += 10) {
+    await Promise.all(keys.slice(i, i + 10).map(async function (k) {
+      try {
+        var o = await getJSON(API_URL + "/Office('" + encodeURIComponent(k) + "')", token);
+        names[k] = o.OfficeName || "";
+      } catch (e) { names[k] = ""; }
+    }));
+  }
+  return names;
+}
+
+// Is this one of Cédric's listings (listing or co-listing agent)?
+function isMine(p) {
+  var k = process.env.DDF_AGENT_KEY;
+  if (!k) return false;
+  return [p.ListAgentKey, p.CoListAgentKey, p.CoListAgentKey2, p.CoListAgentKey3].some(function (x) { return String(x || "") === String(k); });
+}
+
 function first() {
   for (var i = 0; i < arguments.length; i++) {
     var v = arguments[i];
@@ -167,6 +190,8 @@ module.exports = {
   agentFilter: agentFilter,
   getProperties: getProperties,
   officeNames: officeNames,
+  officeNamesAll: officeNamesAll,
+  isMine: isMine,
   first: first,
   photos: photos,
   address: address,

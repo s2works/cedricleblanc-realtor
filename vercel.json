@@ -46,6 +46,10 @@
   ],
   "rewrites": [
     {
+      "source": "/search",
+      "destination": "/api/search-page"
+    },
+    {
       "source": "/listings",
       "destination": "/api/listings-index"
     },
@@ -57,5 +61,10 @@
       "source": "/listings-sitemap.xml",
       "destination": "/api/listings-sitemap"
     }
-  ]
+  ],
+  "functions": {
+    "api/search-index.js": {
+      "maxDuration": 60
+    }
+  }
 }

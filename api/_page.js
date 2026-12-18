@@ -5,7 +5,7 @@
    ============================================================ */
 
 var SITE = "https://www.cedricleblancrealtor.ca";
-var ASSET_V = "20261218-4";
+var ASSET_V = "20261218-5";
 var PHONE = "(506) 233-2124";
 var PHONE_TEL = "+15062332124";
 var EMAIL = "cedric@exitmoncton.ca";

@@ -3,13 +3,17 @@
    by vercel.json). Server-rendered from the REALTOR.ca DDF® feed
    so search engines index each listing on Cédric's own domain.
 
-   Only Cédric's listings are served (DDF_AGENT_KEY); anything else,
-   or a listing that has sold or been taken down, gets a friendly
-   404 page. Pages are cached at Vercel's edge for 1 hour, like the
+   Serves Cédric's own listings (DDF_AGENT_KEY) and, for the home
+   search, any other brokerage's listing inside his region
+   (api/_region.js). Those show the listing brokerage, link back
+   to /search and are kept out of Google (noindex) for now.
+   Anything else, or a listing that has sold or been taken down,
+   gets a friendly 404 page. Pages are cached at Vercel's edge for 1 hour, like the
    listing cards.
    ============================================================ */
 
 var ddf = require("./_ddf");
+var region = require("./_region");
 
 var pg = require("./_page");
 var SITE = pg.SITE, ASSET_V = pg.ASSET_V, PHONE = pg.PHONE, PHONE_TEL = pg.PHONE_TEL, EMAIL = pg.EMAIL, FORM_ACTION = pg.FORM_ACTION;
@@ -96,7 +100,8 @@ function galleryHtml(pics, alt) {
   '</div>';
 }
 
-function listingPage(p, office) {
+function listingPage(p, office, mine) {
+  if (mine === undefined) mine = true;
   var pics = ddf.photos(p);
   var showAddr = p.InternetAddressDisplayYN !== false;
   var addr = showAddr ? ddf.address(p) : "Address available on request";
@@ -200,7 +205,7 @@ function listingPage(p, office) {
   var body = '' +
     '<section class="lp-top"></section>' +
     '<div class="lp-wrap">' +
-      '<a class="lp-back" href="/listings">← All listings</a>' +
+      (mine ? '<a class="lp-back" href="/listings">← All listings</a>' : '<a class="lp-back" href="/search">← Back to search</a>') +
       galleryHtml(pics, addr) +
       '<div class="lp-grid">' +
         '<div class="lp-main">' +
@@ -225,7 +230,7 @@ function listingPage(p, office) {
           section("outside", land ? "Land & access" : "Outside & parking", outside) +
           section("location", "Location", mapHtml) +
           '<section class="lp-section lp-source">' +
-            '<p>Listed by <strong>' + esc(office || "EXIT Realty Associates") + '</strong>' + (mls ? ' · MLS® ' + esc(mls) : '') + '</p>' +
+            (office || mine ? '<p>Listed by <strong>' + esc(office || "EXIT Realty Associates") + '</strong>' + (mls ? ' · MLS® ' + esc(mls) : '') + '</p>' : (mls ? '<p>MLS® ' + esc(mls) + '</p>' : '')) +
             (realtorUrl ? '<p><a href="' + esc(realtorUrl) + '" target="_blank" rel="noopener">View this listing on REALTOR.ca ↗</a></p>' : '') +
             '<p class="lp-source__note">Listing data <a href="https://www.realtor.ca/" target="_blank" rel="noopener">powered by REALTOR.ca</a>. ' +
             'MLS® and REALTOR® are trademarks of CREA.<a href="#ddf-notice">*</a></p>' +
@@ -239,6 +244,7 @@ function listingPage(p, office) {
               '<p class="lp-agent__role">REALTOR® · EXIT Realty Associates</p>' +
             '</div>' +
           '</div>' +
+          (mine ? '' : '<p class="lp-agent__note">Interested in this ' + (land ? 'property' : 'home') + '? Cédric can answer your questions and book a showing, whoever it\'s listed with.</p>') +
           '<div class="lp-agent__actions">' +
             '<a class="btn btn--gold lp-btn-block" href="tel:' + PHONE_TEL + '">Call or text ' + PHONE + '</a>' +
             '<a class="lp-agent__email" href="mailto:' + EMAIL + '?subject=' + encodeURIComponent("MLS® " + mls + " – " + (showAddr ? ddf.address(p) : city)) + '">' + EMAIL + '</a>' +
@@ -291,7 +297,7 @@ function listingPage(p, office) {
     "datePosted": p.OriginalEntryTimestamp || undefined,
     "offers": p.ListPrice ? { "@type": "Offer", "price": p.ListPrice, "priceCurrency": "CAD", "availability": "https://schema.org/InStock" } : undefined,
     "address": { "@type": "PostalAddress", "streetAddress": showAddr ? ddf.address(p) : undefined, "addressLocality": city, "addressRegion": prov, "postalCode": showAddr ? p.PostalCode : undefined, "addressCountry": "CA" },
-    "provider": { "@type": "RealEstateAgent", "name": "Cédric LeBlanc", "telephone": "+1-506-233-2124", "url": SITE + "/" }
+    "provider": mine ? { "@type": "RealEstateAgent", "name": "Cédric LeBlanc", "telephone": "+1-506-233-2124", "url": SITE + "/" } : undefined
   };
 
   var head = '' +
@@ -308,6 +314,7 @@ function listingPage(p, office) {
   return shell({
     title: title,
     cta: "#ask",
+    noindex: !mine,
     description: desc,
     canonical: canonical,
     head: head,
@@ -334,10 +341,12 @@ module.exports = async (req, res) => {
       throw e;
     }
     var token = await ddf.getToken();
-    var props = await ddf.getProperties(token, "ListingId eq " + ddf.odataString(id) + " and " + agent, 1);
+    var props = await ddf.getProperties(token, "ListingId eq " + ddf.odataString(id), 1);
     var p = props[0];
+    var mine = !!p && ddf.isMine(p);
 
-    if (!p || p.InternetEntireListingDisplayYN === false) {
+    if (!p || p.InternetEntireListingDisplayYN === false || (!mine && !region.areaOf(p)) ||
+        (!mine && /closed|sold|expired|withdrawn|cancel/i.test(String(p.StandardStatus || "")))) {
       res.setHeader("Cache-Control", "public, s-maxage=600");
       res.status(404).send(messagePage("This listing is no longer available",
         "MLS® " + esc(id) + " has sold or is no longer on the market. Have a look at Cédric's current listings, or reach out and he'll help you find something similar."));
@@ -346,7 +355,7 @@ module.exports = async (req, res) => {
 
     var offices = await ddf.officeNames([p], token);
     res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
-    res.status(200).send(listingPage(p, offices[p.ListOfficeKey]));
+    res.status(200).send(listingPage(p, offices[p.ListOfficeKey], mine));
   } catch (err) {
     res.setHeader("Cache-Control", "no-store");
     res.status(err.status || 502).send(messagePage("Listing temporarily unavailable",
