@@ -47,6 +47,8 @@ The two guides are HTML rebuilds of Cédric's EXIT Realty presentation decks, so
 
 Never commit these. Responses are cached at Vercel's edge for an hour. `/api/listings?fields=1` lists the field names the feed returns (no values) to check the mapping. If the feed isn't configured or fails, the site falls back to the Google Sheet below.
 
+**Listing pages:** each feed listing has its own page at `/listing/<MLS® number>` (e.g. `/listing/NB150047`), rendered on the server by `api/listing-page.js` (`vercel.json` rewrites the URL). It has a photo gallery with a full-screen viewer (`listing.js`), the description, rooms, building, heating/utility and lot details, a map, and an "Ask about this home" form that sends to the same leads sheet as the contact form. Styles are in `listing.css`. A listing that has sold or been taken down shows a "no longer available" page. `/listings-sitemap.xml` (`api/listings-sitemap.js`) lists the current listing pages for search engines and is referenced in `robots.txt`. Shared CREA code is in `api/_ddf.js`.
+
 **Google Sheet (fallback):**
 
 The Listings section pulls live from a published Google Sheet, same as the Danie Gagnon site. `SHEET_ID` in `script.js` points to:

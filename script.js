@@ -245,16 +245,20 @@
       if (it.sqft)  specs.push("<li>" + esc(it.sqft) + " sq ft</li>");
       if (it.lotSize) specs.push("<li>" + esc(it.lotSize) + "</li>");
       var img = normalizeImg(it.image) || FALLBACK_IMG;
-      var hasLink = !!it.link;
+      // Feed listings open their own page on this site; Google Sheet
+      // listings link out (e.g. to REALTOR.ca) in a new tab.
+      var href = it.page || it.link;
+      var hasLink = !!href;
+      var target = it.page ? "" : ' target="_blank" rel="noopener"';
       var openTag = hasLink
-        ? '<a class="listing__media" href="' + esc(it.link) + '" target="_blank" rel="noopener">'
+        ? '<a class="listing__media" href="' + esc(href) + '"' + target + '>'
         : '<div class="listing__media">';
       var closeTag = hasLink ? "</a>" : "</div>";
       var status = it.status
         ? '<span class="listing__status listing__status--' + statusClass(it.status) + '">' + esc(it.status) + "</span>"
         : "";
       var linkRow = hasLink
-        ? '<a class="listing__link" href="' + esc(it.link) + '" target="_blank" rel="noopener">View details ↗</a>'
+        ? '<a class="listing__link" href="' + esc(href) + '"' + target + '>View details ' + (it.page ? "→" : "↗") + '</a>'
         : "";
       // Location line: "City, Province  ·  Postal"
       var place = [it.city, it.province].filter(Boolean).join(", ");
