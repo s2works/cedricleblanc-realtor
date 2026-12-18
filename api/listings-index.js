@@ -65,8 +65,7 @@ function page(cards) {
       '<header class="lx-head">' +
         '<p class="eyebrow">Current Listings</p>' +
         '<h1 class="section__title">Homes &amp; land for sale</h1>' +
-        '<p class="lx-lead">Every property Cédric is currently representing across Greater Moncton, Rogersville and southeast New Brunswick. ' +
-          'Updated automatically from REALTOR.ca.</p>' +
+        '<p class="lx-lead">Every property Cédric is currently representing across Greater Moncton, Rogersville and southeast New Brunswick.</p>' +
         '<nav class="lx-jump" aria-label="Jump to">' +
           '<a href="#homes">Homes <span>' + homes.length + '</span></a>' +
           '<a href="#lots">Land &amp; lots <span>' + lots.length + '</span></a>' +
