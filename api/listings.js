@@ -181,6 +181,12 @@ module.exports = async (req, res) => {
       : "";
     var props = await getAllProperties(token, filter);
 
+    if (q.raw) { // TEMP debug, removed before PR
+      res.setHeader("Cache-Control", "no-store");
+      res.status(200).json(props.filter(function (p) { return p.ListingId === q.raw; })[0] || null);
+      return;
+    }
+
     if (q.fields) {
       var keys = {};
       props.slice(0, 5).forEach(function (p) { Object.keys(p).forEach(function (k) { keys[k] = true; }); });
