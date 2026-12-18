@@ -43,7 +43,7 @@ The two guides are HTML rebuilds of Cédric's EXIT Realty presentation decks, so
 
 - `DDF_USERNAME`: data feed username
 - `DDF_PASSWORD`: data feed password
-- `DDF_AGENT_KEY`: optional. Set it only if the feed is the National Shared Pool, to keep just Cédric's listings.
+- `DDF_AGENT_KEY`: Cédric's MemberKey (the feed is CREA's national pool, so this keeps only his listings). Until it is set the site keeps using the Google Sheet. Find it with `/api/listings?member=LeBlanc`.
 
 Never commit these. Responses are cached at Vercel's edge for an hour. `/api/listings?fields=1` lists the field names the feed returns (no values) to check the mapping. If the feed isn't configured or fails, the site falls back to the Google Sheet below.
 

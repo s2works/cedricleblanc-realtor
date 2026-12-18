@@ -9,14 +9,18 @@
    Environment variables (Vercel → Project → Settings → Environment Variables):
      DDF_USERNAME    data feed username   (required)
      DDF_PASSWORD    data feed password   (required)
-     DDF_AGENT_KEY   optional: only keep listings with this ListAgentKey
-                     (needed only if the feed is the National Shared Pool)
+     DDF_AGENT_KEY   Cédric's MemberKey: only his listings are shown
+                     (the feed is CREA's national pool). Until it is set,
+                     /api/listings answers 503 and the site keeps using
+                     the Google Sheet.
 
    Responses are cached at Vercel's edge for 1 hour so CREA isn't
    called on every page view.
 
    Debug: /api/listings?fields=1 lists the field names CREA returns
    (no values), to check the mapping below against the real feed.
+   /api/listings?member=LeBlanc lists REALTOR® members with that last
+   name and their MemberKey (public roster data), to find DDF_AGENT_KEY.
    ============================================================ */
 
 var TOKEN_URL = "https://identity.crea.ca/connect/token";
@@ -46,9 +50,12 @@ async function getJSON(url, token) {
   return r.json();
 }
 
+function odataString(v) { return "'" + String(v).replace(/'/g, "''") + "'"; }
+
 // Pull every page of the feed (OData paging via @odata.nextLink).
-async function getAllProperties(token) {
-  var url = API_URL + "/Property?$top=100&$orderby=ModificationTimestamp%20desc";
+async function getAllProperties(token, filter) {
+  var url = API_URL + "/Property?$top=100&$orderby=ModificationTimestamp%20desc" +
+    (filter ? "&$filter=" + encodeURIComponent(filter) : "");
   var out = [];
   for (var page = 0; url && page < 10; page++) {
     var j = await getJSON(url, token);
@@ -148,18 +155,39 @@ module.exports = async (req, res) => {
 
   try {
     var token = await getToken(user, pass);
-    var props = await getAllProperties(token);
+    var q = req.query || {};
 
-    if (req.query && req.query.fields) {
+    if (q.member) {
+      var name = String(q.member).slice(0, 60);
+      var m = await getJSON(API_URL + "/Member?$top=50&$filter=" +
+        encodeURIComponent("MemberLastName eq " + odataString(name)), token);
+      var members = (m.value || []).map(function (x) {
+        return { key: x.MemberKey, first: x.MemberFirstName, last: x.MemberLastName,
+          city: x.MemberCity, province: x.MemberStateOrProvince, officeKey: x.OfficeKey };
+      });
+      res.setHeader("Cache-Control", "no-store");
+      res.status(200).json({ count: members.length, members: members });
+      return;
+    }
+
+    var agentKey = process.env.DDF_AGENT_KEY;
+    if (!agentKey && !q.fields) {
+      res.setHeader("Cache-Control", "no-store");
+      res.status(503).json({ error: "Listings feed agent not configured." });
+      return;
+    }
+    var filter = agentKey
+      ? "ListAgentKey eq " + odataString(agentKey) + " or CoListAgentKey eq " + odataString(agentKey)
+      : "";
+    var props = await getAllProperties(token, filter);
+
+    if (q.fields) {
       var keys = {};
       props.slice(0, 5).forEach(function (p) { Object.keys(p).forEach(function (k) { keys[k] = true; }); });
       res.setHeader("Cache-Control", "no-store");
       res.status(200).json({ count: props.length, fields: Object.keys(keys).sort() });
       return;
     }
-
-    var agentKey = process.env.DDF_AGENT_KEY;
-    if (agentKey) props = props.filter(function (p) { return String(p.ListAgentKey) === String(agentKey); });
 
     var offices = await officeNames(props, token);
     var listings = props.map(function (p) { return toCard(p, offices); });
