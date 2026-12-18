@@ -105,7 +105,19 @@ async function build() {
 
 module.exports = async (req, res) => {
   try {
+    var t0 = Date.now();
     var data = await build();
+    if (req.query && req.query.stats) {
+      // Counts only (no listing data), to check the index.
+      var by = function (f) { var o = {}; data.items.forEach(function (it) { var k = f(it); o[k] = (o[k] || 0) + 1; }); return o; };
+      res.setHeader("Cache-Control", "no-store");
+      res.status(200).json({ ms: Date.now() - t0, total: data.items.length, bytes: JSON.stringify(data).length,
+        offices: data.offices.length, mine: data.items.filter(function (it) { return it.me; }).length,
+        noPhoto: data.items.filter(function (it) { return !it.i; }).length,
+        noMap: data.items.filter(function (it) { return !it.la; }).length,
+        byArea: by(function (it) { return it.r; }), byKind: by(function (it) { return it.k; }) });
+      return;
+    }
     res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     res.status(200).json(data);
   } catch (err) {
