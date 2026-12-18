@@ -80,7 +80,7 @@ function shell(opts) {
     '<link rel="preconnect" href="https://fonts.googleapis.com" />\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />\n' +
-    '<link rel="stylesheet" href="/styles.css?v=20261218-6" />\n' +
+    '<link rel="stylesheet" href="/styles.css?v=20261218-7" />\n' +
     '<link rel="stylesheet" href="/listing.css?v=' + ASSET_V + '" />\n' +
     '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' rx=\'10\' fill=\'%2322252b\'/%3E%3Ctext x=\'50\' y=\'68\' font-family=\'Arial,sans-serif\' font-weight=\'700\' font-size=\'46\' fill=\'%2300acbc\' text-anchor=\'middle\'%3ECL%3C/text%3E%3C/svg%3E" />\n' +
     '</head>\n<body class="lp">\n' +
