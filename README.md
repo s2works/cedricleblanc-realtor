@@ -39,6 +39,16 @@ The two guides are HTML rebuilds of Cédric's EXIT Realty presentation decks, so
 
 ## Listings feed
 
+**Live feed (REALTOR.ca DDF®):** `api/listings.js` logs in to CREA with the data feed's username and password and returns the feed's listings for the cards. Add these in Vercel → Project → Settings → Environment Variables (Production and Preview):
+
+- `DDF_USERNAME`: data feed username
+- `DDF_PASSWORD`: data feed password
+- `DDF_AGENT_KEY`: optional. Set it only if the feed is the National Shared Pool, to keep just Cédric's listings.
+
+Never commit these. Responses are cached at Vercel's edge for an hour. `/api/listings?fields=1` lists the field names the feed returns (no values) to check the mapping. If the feed isn't configured or fails, the site falls back to the Google Sheet below.
+
+**Google Sheet (fallback):**
+
 The Listings section pulls live from a published Google Sheet, same as the Danie Gagnon site. `SHEET_ID` in `script.js` points to:
 <https://docs.google.com/spreadsheets/d/1fBBEdocjds6n-AdynnDR4zNJjWU0p0-0zPu_AkQpFBs/edit>
 
