@@ -24,6 +24,13 @@ This is a duplicate of the Danie Gagnon realtor landing page, adapted for Cédri
 | `script.js`  | Nav, scroll reveals, stat counters, hero parallax |
 | `cedric.jpg` | About section headshot |
 | `exit-logo-white.png` | EXIT Realty Associates brokerage logo |
+| `buyers-guide.html` | Buyers Guide slideshow (served at `/buyers-guide`) |
+| `sellers-guide.html` | Sellers Guide slideshow (served at `/sellers-guide`) |
+| `guide.css` / `guide.js` | Shared slideshow styles and controls for both guides |
+
+## Buyers & Sellers Guides
+
+The two guides are HTML rebuilds of Cédric's EXIT Realty presentation decks, so the text is readable by search engines. Each slide is a `<section class="slide">` in the page; `data-chapter` groups slides in the contents menu and sets the label on the teal side panel. To edit a slide, change its text in the HTML. To add one, copy a `<section>` (numbering updates automatically). Visitors can use the arrows, keyboard, swipe, dots or the contents menu, and each slide has its own link (e.g. `/sellers-guide#24`). Without JavaScript, the slides show as one long page.
 
 ## ⚠️ Still to configure before launch
 
