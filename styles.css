@@ -884,8 +884,8 @@ body.menu-open::before {
   margin: 0 auto;
 }
 
-/* ---------- Approach (dark timeline) ---------- */
-.approach { background: var(--ink); color: var(--cream); max-width: none; }
+/* ---------- Approach (light timeline) ---------- */
+.approach { color: var(--text); max-width: none; }
 .approach__head { max-width: var(--container); margin: 0 auto 3.5rem; text-align: center; }
 .approach__head .eyebrow { display: inline-flex; }
 .approach__steps {
@@ -902,7 +902,7 @@ body.menu-open::before {
   top: 26px;
   left: 0; right: 0;
   height: 1px;
-  background: rgba(255,255,255,0.16);
+  background: var(--line);
   z-index: 0;
 }
 .approach__step { position: relative; }
@@ -914,18 +914,24 @@ body.menu-open::before {
   justify-content: center;
   width: 52px; height: 52px;
   border-radius: 50%;
-  background: var(--ink);
-  border: 1.5px solid var(--accent);
-  color: var(--accent);
+  background: var(--cream);
+  border: 1.5px solid var(--accent-deep);
+  color: var(--accent-deep);
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.05rem;
   margin-bottom: 1.5rem;
 }
-.approach__step h3 { font-size: 1.35rem; color: var(--paper); text-transform: uppercase; margin-bottom: 0.6rem; }
-.approach__step p { color: rgba(255,255,255,0.66); font-size: 0.92rem; line-height: 1.6; margin: 0; max-width: 32ch; }
+.approach__step h3 { font-size: 1.35rem; color: var(--ink); text-transform: uppercase; margin-bottom: 0.6rem; }
+.approach__step p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; margin: 0; max-width: 32ch; }
 
-/* ---------- Services ---------- */
+/* ---------- Services (dark band) ---------- */
+.services {
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
 .services__head { text-align: center; margin-bottom: 3rem; }
 .services__head .eyebrow { display: inline-flex; }
 .services__grid {
@@ -936,13 +942,13 @@ body.menu-open::before {
 .services__card {
   display: block;
   position: relative;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--ink-soft);
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: var(--radius);
   padding: 2rem 1.6rem;
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
-.services__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); }
+.services__card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
 .services__arrow {
   position: absolute;
   bottom: 1.4rem;
@@ -969,8 +975,8 @@ body.menu-open::before {
   margin-bottom: 1.1rem;
 }
 .services__icon svg { width: 100%; height: 100%; }
-.services__card h3 { font-size: 1.5rem; color: var(--ink); text-transform: uppercase; margin-bottom: 0.6rem; }
-.services__card p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.services__card h3 { font-size: 1.5rem; color: var(--paper); text-transform: uppercase; margin-bottom: 0.6rem; }
+.services__card p { color: rgba(255,255,255,0.66); font-size: 0.95rem; margin: 0; }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--ink); color: var(--cream); max-width: none; }
