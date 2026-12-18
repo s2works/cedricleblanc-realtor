@@ -446,6 +446,9 @@ body.menu-open::before {
 }
 .listings__head .section__title { margin-bottom: 0; }
 .listings__note { color: var(--muted); max-width: 38ch; font-size: 0.95rem; }
+.listing__brokerage { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.02em; }
+.listings__ddf { margin: 1.5rem 0 0; font-size: 0.72rem; line-height: 1.5; color: var(--muted); max-width: 90ch; }
+.listings__ddf a { color: var(--accent-deep); font-weight: 700; }
 .listings__note a { color: var(--accent-deep); font-weight: 700; }
 .listings__note a:hover { text-decoration: underline; }
 

@@ -270,6 +270,7 @@
             (it.address ? '<h3 class="listing__addr">' + esc(it.address) + "</h3>" : "") +
             (place ? '<p class="listing__city">' + esc(place) + "</p>" : "") +
             (specs.length ? '<ul class="listing__specs">' + specs.join("") + "</ul>" : "") +
+            (it.brokerage ? '<p class="listing__brokerage">' + esc(it.brokerage) + (it.mls ? " · MLS® " + esc(it.mls) : "") + "</p>" : "") +
             linkRow +
           "</div>" +
         "</article>";
@@ -423,7 +424,21 @@
       return out;
     }
 
+    // 1st choice: Cédric's live REALTOR.ca DDF® feed (api/listings.js).
+    // If it isn't configured or is down, fall back to the Google Sheet.
+    var ddfNote = document.getElementById("listingsDdf");
     function load() {
+      fetch("/api/listings")
+        .then(function (r) { if (!r.ok) throw new Error("feed unavailable"); return r.json(); })
+        .then(function (data) {
+          var items = (data && data.listings) || [];
+          if (!items.length) throw new Error("feed empty");
+          if (ddfNote) ddfNote.hidden = false;
+          render(items);
+        })
+        .catch(loadSheet);
+    }
+    function loadSheet() {
       if (SHEET_ID === "YOUR_SHEET_ID" || !SHEET_ID) { render(SAMPLE); return; }
       var url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv";
       if (SHEET_NAME) { url += "&sheet=" + encodeURIComponent(SHEET_NAME); }
