@@ -95,3 +95,5 @@ python3 -m http.server 8000
     git checkout <commit> -- index.html styles.css api/_page.js
 
 (`c0cf003` for v1, `829e202` for v2.) Check `git log` for later changes to those files first, so you don't undo them.
+
+The phone "compact layout" block at the end of `styles.css` (smaller type and spacing at 520px and below) was added after v3. If you restore an older `styles.css`, copy that block back in so phones keep the shorter page.
