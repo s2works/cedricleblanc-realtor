@@ -120,7 +120,7 @@ function toCard(p, offices) {
     city: p.City || "",
     province: /^new brunswick$/i.test(p.StateOrProvince || "") ? "NB" : (p.StateOrProvince || ""),
     postal: p.PostalCode || "",
-    beds: p.BedroomsTotal != null ? String(p.BedroomsTotal) : "",
+    beds: Number(p.BedroomsTotal) > 0 ? String(p.BedroomsTotal) : "",
     baths: first(p.BathroomsTotalInteger, p.BathroomsTotal) !== "" ? String(first(p.BathroomsTotalInteger, p.BathroomsTotal)) : "",
     sqft: area,
     lotSize: /lot|land|vacant|acreage/i.test(String(type)) ? lotSize(p) : "",
