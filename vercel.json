@@ -46,6 +46,10 @@
   ],
   "rewrites": [
     {
+      "source": "/listings",
+      "destination": "/api/listings-index"
+    },
+    {
       "source": "/listing/:id",
       "destination": "/api/listing-page?id=:id"
     },
