@@ -654,6 +654,7 @@ body.menu-open::before {
 }
 
 .listing {
+  position: relative;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -715,7 +716,11 @@ body.menu-open::before {
   font-weight: 700; font-size: 0.9rem; color: var(--accent-deep);
   display: inline-flex; align-items: center; gap: 0.4rem;
 }
-.listing__link:hover { color: var(--ink); }
+.listing__link:hover,
+.listing:hover .listing__link { color: var(--ink); }
+/* Whole card is clickable: the "View details" link stretches over the card. */
+.listing__link::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.listing:has(.listing__link) { cursor: pointer; }
 
 .listings__empty { text-align: center; color: var(--muted); font-size: 1.05rem; padding: 2rem 0; }
 
