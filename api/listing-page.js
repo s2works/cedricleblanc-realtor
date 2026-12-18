@@ -31,6 +31,15 @@ function list(a) {
   return a.filter(Boolean).join(", ");
 }
 
+// Agents mark emphasis as **text**: show it bold on the page...
+function remarksHtml(s) {
+  return esc(s).replace(/\*\*\s*([^*]+?)\s*\*\*/g, "<strong>$1</strong>");
+}
+// ...and drop the asterisks from plain-text uses (search snippets, schema).
+function plainRemarks(s) {
+  return String(s || "").replace(/\*\*/g, "").replace(/\s{2,}/g, " ").trim();
+}
+
 function cleanRemarks(s) {
   return String(s || "").replace(/\s*\(id:\d+\)\s*$/i, "").trim();
 }
@@ -308,11 +317,11 @@ function listingPage(p, office) {
             }).join("") + '</ul>' : '') +
           '</header>' +
           section("about-home", land ? "About this property" : "About this home",
-            remarks ? '<div class="lp-remarks"><p>' + esc(remarks) + '</p></div>' : "") +
+            remarks ? '<div class="lp-remarks"><p>' + remarksHtml(remarks) + '</p></div>' : "") +
           section("details", "Property details", overview) +
           (land ? "" : section("rooms", "Rooms", roomsHtml(p))) +
           section("building", "Building", building) +
-          section("systems", "Heating & utilities", systems) +
+          section("systems", land ? "Utilities" : "Heating & utilities", systems) +
           section("outside", land ? "Land & access" : "Outside & parking", outside) +
           section("location", "Location", mapHtml) +
           '<section class="lp-section lp-source">' +
@@ -369,7 +378,7 @@ function listingPage(p, office) {
     (p.ListPrice ? " | " + money(p.ListPrice) : "") + " | Cédric LeBlanc, REALTOR®";
   var desc = (p.ListPrice ? money(p.ListPrice) + " · " : "") +
     [Number(p.BedroomsTotal) > 0 ? p.BedroomsTotal + " bed" : "", Number(p.BathroomsTotalInteger) > 0 ? p.BathroomsTotalInteger + " bath" : "", lot && land ? lot : "", type].filter(Boolean).join(" · ") +
-    " in " + city + ". " + remarks;
+    " in " + city + ". " + plainRemarks(remarks);
   if (desc.length > 158) desc = desc.slice(0, 155).replace(/\s+\S*$/, "") + "…";
 
   var ld = {
@@ -377,7 +386,7 @@ function listingPage(p, office) {
     "@type": "RealEstateListing",
     "name": title.split(" | ")[0],
     "url": canonical,
-    "description": remarks.slice(0, 500),
+    "description": plainRemarks(remarks).slice(0, 500),
     "image": pics.slice(0, 6).map(function (ph) { return ph.url; }),
     "datePosted": p.OriginalEntryTimestamp || undefined,
     "offers": p.ListPrice ? { "@type": "Offer", "price": p.ListPrice, "priceCurrency": "CAD", "availability": "https://schema.org/InStock" } : undefined,
