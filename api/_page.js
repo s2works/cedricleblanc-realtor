@@ -32,10 +32,10 @@ function navHtml(cta) {
       '</a>' +
       '<nav class="nav__links" id="navLinks" aria-label="Primary">' +
         '<a href="/#about">About</a>' +
+        '<a href="/#reviews">Reviews</a>' +
         '<a href="/#services">Services</a>' +
         '<a href="/#approach">Approach</a>' +
         '<a href="/listings">Listings</a>' +
-        '<a href="/#reviews">Reviews</a>' +
         '<a href="' + (cta || "/#contact") + '" class="nav__cta">Let\'s Talk</a>' +
       '</nav>' +
       '<button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">' +
@@ -54,8 +54,8 @@ function footerHtml() {
         '<span>REALTOR® · EXIT Realty Associates, Brokerage*</span>' +
       '</div></div>' +
       '<nav class="footer__links" aria-label="Footer">' +
-        '<a href="/#about">About</a><a href="/#services">Services</a><a href="/#approach">Approach</a>' +
-        '<a href="/listings">Listings</a><a href="/#reviews">Reviews</a><a href="/#contact">Let\'s Talk</a>' +
+        '<a href="/#about">About</a><a href="/#reviews">Reviews</a><a href="/#services">Services</a><a href="/#approach">Approach</a>' +
+        '<a href="/listings">Listings</a><a href="/#contact">Let\'s Talk</a>' +
       '</nav>' +
       '<p class="footer__legal">© <span id="year"></span> Cédric LeBlanc. Each office independently owned &amp; operated. ' +
         'Not intended to solicit properties already listed for sale.</p>' +

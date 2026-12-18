@@ -77,3 +77,17 @@ python3 -m http.server 8000
 ---
 
 *Each office independently owned & operated. Not intended to solicit properties already listed for sale.*
+
+## Homepage versions
+
+| Version | Section order (and menu order) | Code |
+|---|---|---|
+| **v1** | Hero · About · Services · Approach · Listings · Areas banner · Reviews · Contact | commit `c0cf003` on `main` (2026-12-18) |
+| **v2** (current) | Hero · About · **Reviews** · Services · Approach · Listings · Areas banner · Contact | the "Homepage v2" PR, the commit right after `c0cf003` |
+
+v2 moves Reviews up, right after About, so visitors see client testimonials early.
+The menu and footer links (in `index.html` and `api/_page.js`) follow the same order.
+
+**To go back to v1:** revert the "Homepage v2" commit (`git revert <sha>`), or restore
+the two files from v1: `git checkout c0cf003 -- index.html api/_page.js`.
+Revert only those files, not the whole site, so later changes are kept.
