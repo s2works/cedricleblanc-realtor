@@ -161,7 +161,7 @@ h1, h2, h3 {
   background: var(--ink);
   min-height: 100%;
 }
-.slide__art img {
+.slide__art > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -208,6 +208,29 @@ h1, h2, h3 {
   text-transform: uppercase;
   color: rgba(255,255,255,0.85);
 }
+
+/* Screenshot shown in the side panel (e.g. Expert Marketing Suite® tools).
+   Without JS it sits under the slide text. */
+.slide__shot { margin: 0; padding: 0 clamp(1.5rem, 5vw, 5rem) clamp(2rem, 5vw, 4rem); }
+.slide__shot img {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.slide__art.has-shot > img { opacity: 0.25; }
+.slide__art.has-shot .slide__chapter { display: none; }
+.slide__art .slide__shot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  display: grid;
+  place-items: center;
+}
+.slide__art .slide__shot img { max-height: 100%; object-fit: contain; }
 
 /* ---------- Content pieces ---------- */
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; max-width: 62ch; }
@@ -699,13 +722,17 @@ h1, h2, h3 {
 
 @media (max-width: 900px) {
   :root { --bar-h: 58px; --foot-h: 68px; }
-  .slide.has-art { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .slide.has-art { display: flex; flex-direction: column; }
+  .slide.has-art > * { flex-shrink: 0; }
   .slide__art { order: -1; min-height: 120px; height: 120px; }
   .slide__art::before { clip-path: polygon(0 0, 12% 0, 30% 50%, 12% 100%, 0 100%, 18% 50%); }
   .slide__art::after { clip-path: polygon(12% 0, 18% 0, 36% 50%, 18% 100%, 12% 100%, 30% 50%); }
   .slide__chapter { bottom: 1rem; }
   .slide__chapter b { font-size: 3rem; display: inline; margin-left: 0.6rem; }
   .slide__chapter { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 0; }
+  .slide__art.has-shot { height: auto; min-height: 0; }
+  .slide__art .slide__shot { position: relative; padding: 1.25rem 1.25rem 1.5rem; }
+  .slide__art .slide__shot img { max-height: 42vh; }
   .slide__body { justify-content: flex-start; padding: 1.75rem 1.25rem 2.25rem; }
   .gbar__title { display: none; }
   .gbtn__text { display: none; }

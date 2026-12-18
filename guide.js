@@ -46,6 +46,8 @@
       img.src = ART[Math.max(n, 0) % ART.length];
       art.appendChild(img);
     }
+    var shot = slide.querySelector(":scope > .slide__shot");
+    if (shot) { art.appendChild(shot); art.classList.add("has-shot"); art.removeAttribute("aria-hidden"); }
     var label = document.createElement("div");
     label.className = "slide__chapter";
     label.innerHTML = "<b>" + pad(n + 1) + "</b><span></span>";
