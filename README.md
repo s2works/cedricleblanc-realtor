@@ -80,14 +80,18 @@ python3 -m http.server 8000
 
 ## Homepage versions
 
-| Version | Section order (and menu order) | Code |
+| Version | Section order (D = dark, L = light) | Code |
 |---|---|---|
-| **v1** | Hero · About · Services · Approach · Listings · Areas banner · Reviews · Contact | commit `c0cf003` on `main` (2026-12-18) |
-| **v2** (current) | Hero · About · **Reviews** · Services · Approach · Listings · Areas banner · Contact | the "Homepage v2" PR, the commit right after `c0cf003` |
+| **v1** | Hero · About · Stats (D) · Services (L) · Approach (D) · Listings (L) · Areas banner · Reviews (L) · Contact (D) | commit `c0cf003` on `main` |
+| **v2** | Hero · About · Stats (D) · **Reviews (L)** · Services (L) · Approach (D) · Listings (L) · Areas banner · Contact (D) | commit `829e202` on `main` |
+| **v3** (current) | Hero · About · Stats (D) · Reviews (L) · **Services (D)** · **Approach (L)** · **Areas banner** · Listings (L) · Contact (D) | the "Homepage v3" PR, right after `829e202` |
 
-v2 moves Reviews up, right after About, so visitors see client testimonials early.
-The menu and footer links (in `index.html` and `api/_page.js`) follow the same order.
+- v2 moves Reviews up, right after About.
+- v3 keeps that order, flips the colours (Services dark, Approach light), and moves the "Where I Work" banner above Listings, so the page alternates dark and light all the way down.
+- The menu and footer (in `index.html` and `api/_page.js`) read About, Reviews, Services, Approach, Listings, Let's Talk since v2.
 
-**To go back to v1:** revert the "Homepage v2" commit (`git revert <sha>`), or restore
-the two files from v1: `git checkout c0cf003 -- index.html api/_page.js`.
-Revert only those files, not the whole site, so later changes are kept.
+**To go back** to an earlier version, restore the three homepage files from its commit and bump the `styles.css?v=` number:
+
+    git checkout <commit> -- index.html styles.css api/_page.js
+
+(`c0cf003` for v1, `829e202` for v2.) Check `git log` for later changes to those files first, so you don't undo them.
